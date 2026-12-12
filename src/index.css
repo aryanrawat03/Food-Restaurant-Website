@@ -42,6 +42,10 @@ iframe {
   max-width: 100%;
 }
 
+iframe#nl-badge-frame {
+  display: none !important;
+}
+
 img {
   display: block;
 }
