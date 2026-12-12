@@ -8,6 +8,28 @@ const Request = () => {
     setIsPlaying(true);
   };
 
+  const handleBookingSubmit = (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    const bookingDate = new Date(formData.get("bookingDate"));
+    const formattedDate = bookingDate.toLocaleString(undefined, {
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
+    const message = [
+      "Table Booking Request",
+      `Name: ${formData.get("name")}`,
+      `Email: ${formData.get("email")}`,
+      `Date and time: ${formattedDate}`,
+      `Guests: ${formData.get("guests")}`,
+      `Special request: ${formData.get("specialRequest") || "None"}`,
+    ].join("\n");
+    const whatsappUrl = `https://wa.me/918171902597?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <div className="request-container">
       {/* Video Section */}
@@ -32,20 +54,44 @@ const Request = () => {
       {/* Form Section */}
       <div className="form-container">
         <h2>Book A Table Online</h2>
-        <form>
+        <form onSubmit={handleBookingSubmit}>
           <div className="input-group">
-            <input type="text" placeholder="Your Name" />
-            <input type="email" placeholder="Your Email" />
+            <input
+              type="text"
+              name="name"
+              placeholder="Your Name"
+              aria-label="Your name"
+              autoComplete="name"
+              required
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="Your Email"
+              aria-label="Your email"
+              autoComplete="email"
+              required
+            />
           </div>
           <div className="input-group">
-            <input type="datetime-local" />
-            <select>
-              <option>People 1</option>
-              <option>People 2</option>
-              <option>People 3</option>
+            <input
+              type="datetime-local"
+              name="bookingDate"
+              aria-label="Booking date and time"
+              required
+            />
+            <select name="guests" aria-label="Number of guests" defaultValue="" required>
+              <option value="" disabled>Select number of guests</option>
+              <option value="1">1 person</option>
+              <option value="2">2 people</option>
+              <option value="3">3 people</option>
             </select>
           </div>
-          <textarea placeholder="Special Request"></textarea>
+          <textarea
+            name="specialRequest"
+            placeholder="Special Request (optional)"
+            aria-label="Special request"
+          ></textarea>
           <button type="submit">BOOK NOW</button>
         </form>
       </div>

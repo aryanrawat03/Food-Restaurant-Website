@@ -109,24 +109,30 @@ const Menu = () => {
     <div className="menu-container">
       <h2 className="menu-title">Most Popular Items</h2>
       <div className="menu-tabs">
-        <span
+        <button
+          type="button"
           className={`tab ${activeTab === "breakfast" ? "active" : ""}`}
           onClick={() => handleTabClick("breakfast")}
+          aria-pressed={activeTab === "breakfast"}
         >
           ☕ Popular <b>Breakfast</b>
-        </span>
-        <span
+        </button>
+        <button
+          type="button"
           className={`tab ${activeTab === "lunch" ? "active" : ""}`}
           onClick={() => handleTabClick("lunch")}
+          aria-pressed={activeTab === "lunch"}
         >
           🍔 Special <b>Lunch</b>
-        </span>
-        <span
+        </button>
+        <button
+          type="button"
           className={`tab ${activeTab === "dinner" ? "active" : ""}`}
           onClick={() => handleTabClick("dinner")}
+          aria-pressed={activeTab === "dinner"}
         >
           🍽️ Lovely <b>Dinner</b>
-        </span>
+        </button>
       </div>
       <div className="menu-list">
         {menuItems.map((item) => (

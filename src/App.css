@@ -1,3 +1,9 @@
 body {
-  padding-top: 70px; /* Adjust this value to match your navbar height */
+  padding-top: 68px;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-top: 80px;
+  }
 }

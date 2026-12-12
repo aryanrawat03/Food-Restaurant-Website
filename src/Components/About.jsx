@@ -20,13 +20,14 @@ const About = () => {
             Welcome to <span className="highlight">🍴Crave Corner</span>
           </h2>
           <p className="para">
-          Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet
-          <br/> diam et eos erat ipsum et lorem et sit, sed stet lorem sit.
+            Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu
+            diam amet diam et eos erat ipsum et lorem et sit, sed stet lorem
+            sit.
           </p>
           <p className="para">
-          Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu diam amet <br/>
-          diam et eos. Clita erat ipsum et lorem et sit, sed stet lorem sit clita duo
-          <br/> justo magna dolore erat amet
+            Tempor erat elitr rebum at clita. Diam dolor diam ipsum sit. Aliqu
+            diam amet diam et eos. Clita erat ipsum et lorem et sit, sed stet
+            lorem sit clita duo justo magna dolore erat amet.
           </p>
           <div className="about-stats">
             <div className="stat">

@@ -1,214 +1,144 @@
 .footer {
-    background-color: #0b0d1a;
-    color: white;
-    padding: 40px 20px;
-    width: 100%;
-    font-size: 25px;
-  }
-  
+  width: 100%;
+  padding: 32px 20px 20px;
+  background: #0b0d1a;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-section {
+  min-width: 0;
+  text-align: center;
+}
+
+.footer-section h3 {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 12px;
+  color: #ffa500;
+  font-size: 1.2rem;
+}
+
+.footer-section h3::after {
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin: 5px auto 0;
+  background: #ffa500;
+  content: "";
+}
+
+.footer-section p {
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+
+.footer-section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 8px;
+}
+
+.footer-section ul li:hover {
+  color: #ffa500;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 1.2rem;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.social-icons a:hover {
+  color: #ffa500;
+}
+
+.newsletter-input {
+  display: flex;
+  width: 100%;
+  max-width: 360px;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0 auto;
+}
+
+.newsletter-input input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 0;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.newsletter-input button {
+  flex: none;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #ffa500;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.newsletter-input button:hover {
+  background: #ff8500;
+}
+
+.footer-bottom {
+  width: 100%;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+}
+
+.footer-bottom a {
+  margin-left: 4px;
+  color: #ffa500;
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 600px) {
   .footer-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    max-width: 1400px;
-    margin: auto;
-    padding: 40px 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  
-  .footer-section {
-    flex: 1;
-    min-width: 250px;
-    margin: 10px;
-    text-align: center;
-    cursor:pointer;
+}
+
+@media (min-width: 1000px) {
+  .footer-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  
- 
-  .footer-section h3 {
-    color: #ffa500;
-    margin-bottom: 15px;
-    font-size: 1.4em;
-    font-weight: bold;
-    position: relative;
-    display: inline-block;
-  }
-  
-  .footer-section h3::after {
-    content: "";
-    display: block;
-    width: 50px;
-    height: 2px;
-    background-color: #ffa500;
-    margin: 5px auto 0;
-  }
-  
- 
-  .footer-section ul {
-    list-style: none;
-    padding: 0;
-  }
-  
-  .footer-section ul li {
-    margin-bottom: 10px;
-    cursor: pointer;
-  }
-  
-  .footer-section ul li:hover {
-    color: #ffa500;
-  }
-  
-  
-  .social-icons {
-    display: flex;
-    gap: 10px;
-    font-size: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  
-  .social-icons a {
-    color: white;
-    text-decoration: none;
-    transition: color 0.3s;
-    font-size: 20px;
-  }
-  
-  .social-icons a:hover {
-    color: #ffa500;
-  }
-  
-  @media (max-width: 400px) {
-    .social-icons a {
-      font-size: 18px; /
-    }
-  }
-  
- 
-  .newsletter-input {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-  }
-  
-  .newsletter-input input {
-    padding: 10px;
-    border: none;
-    flex: 1;
-    max-width: 250px;
-    min-width: 150px;
-    font-size: 1em;
-  }
-  
-  .newsletter-input button {
-    background-color: #ffa500;
-    border: none;
-    padding: 10px 15px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1em;
-  }
-  
-  .newsletter-input button:hover {
-    background-color: #ff8500;
-  }
-  
- 
-  .footer-bottom {
-    text-align: center;
-    margin-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    padding-top: 10px;
-    width: 100%;
-  }
-  
-  .footer-bottom a {
-    color: #ffa500;
-    text-decoration: none;
-  }
-  
-  .footer-bottom a:hover {
-    text-decoration: underline;
-  }
-  
-  
-  @media (max-width: 1200px) {
-    .footer-container {
-      flex-wrap: wrap;
-      justify-content: center;
-      text-align: center;
-    }
-  
-    .footer-section {
-      width: 45%;
-      text-align: center;
-    }
-  }
-  
-  @media (max-width: 768px) {
-    .footer-container {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-  
-    .footer-section {
-      width: 100%;
-      padding: 10px 0;
-    }
-  
-    .newsletter-input {
-      flex-direction: column;
-      width: 100%;
-      align-items: center;
-    }
-  
-    .newsletter-input input,
-    .newsletter-input button {
-      width: 90%;
-      max-width: none;
-    }
-  }
-  
-  @media (max-width: 300px) {
-    .footer-container {
-      padding: 20px;
-    }
-  
-    .footer-section {
-      min-width: 100%;
-    }
-  
-    .footer-section h3 {
-      font-size: 1.2em;
-    }
-  
-    .footer-section h3::after {
-      width: 30px;
-    }
-  
-    .social-icons {
-      gap: 5px;
-    }
-  
-    .social-icons a {
-      font-size: 16px;
-    }
-  
-    .newsletter-input input,
-    .newsletter-input button {
-      width: 100%;
-    }
-  
-    .newsletter-input input {
-      font-size: 0.9em;
-    }
-  
-    .newsletter-input button {
-      font-size: 0.9em;
-      padding: 8px 12px;
-    }
-  }
-  
+}

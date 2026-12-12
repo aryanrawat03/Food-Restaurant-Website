@@ -10,12 +10,17 @@ const Navbar = () => {
         <span className="icon">🍽️</span> Crave Corner
       </div>
       <button
+        type="button"
         className="mobile-menu-icon"
         onClick={() => setIsMobile(!isMobile)}
+        aria-label={isMobile ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={isMobile}
+        aria-controls="primary-navigation"
       >
-        ☰
+        {isMobile ? "×" : "☰"}
       </button>
       <ul
+        id="primary-navigation"
         className={isMobile ? "nav-links mobile" : "nav-links"}
         onClick={() => setIsMobile(false)}
       >
@@ -39,10 +44,12 @@ const Navbar = () => {
         <li>
           <Link to="/Contact">CONTACT</Link>
         </li>
+        <li>
+          <Link to="/book" className="book-btn">
+            BOOK A TABLE
+          </Link>
+        </li>
       </ul>
-      <Link to="/book" className="book-btn">
-        BOOK A TABLE
-      </Link>
     </nav>
   );
 };

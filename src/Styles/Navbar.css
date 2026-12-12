@@ -1,165 +1,131 @@
-
-
-/* nav.css */
-
 .navbar {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
   display: flex;
-  justify-content: space-between;
+  width: 100%;
+  min-height: 68px;
   align-items: center;
-  background: rgb(15, 23, 43);
-  padding: 15px 30px;
-  position: relative;
-  
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #0f172b;
 }
 
 .logo {
-  font-size: 60px;
-  color: #ffa500;
-  font-weight: bold;
   display: flex;
+  min-width: 0;
   align-items: center;
-  font-family: Heebo, sans-serif;
+  gap: 8px;
+  color: #ffa500;
+  font-size: clamp(1.15rem, 5vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .icon {
-  margin-right: 10px;
-  cursor:pointer;
-
+  flex: none;
+  font-size: 1.4em;
 }
 
 .nav-links {
-  display: flex;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 8px 16px 16px;
   list-style: none;
+  background: #0f172b;
+}
+
+.nav-links.mobile {
+  display: flex;
 }
 
 .nav-links li {
-  margin: 0 15px;
+  margin: 0;
 }
 
 .nav-links a {
-  color: white;
-  text-decoration: none;
-  font-size: 25px;
-  transition: 0.3s;
-}
-
-.nav-links a:hover, .active {
-  color: #ffa500;
-}
-
-.book-btn {
-  background: #ffa500;
-  padding: 10px 20px;
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 5px;
-  transition: 0.3s;
-  margin-right: 60px;
-  font-weight:bold;
-  font-size: 25px;
-}
-
-.book-btn:hover {
-  background: #ff8c00;
-}
-
-.dropdown {
-  position: relative;
-  cursor: pointer;
-}
-
-.dropdown-menu {
-  display: none;
-  position: absolute;
-  background: rgb(15, 23, 43);
-  list-style: none;
-  padding: 10px;
-  top: 100%;
-  left: 0;
-  min-width: 150px;
-}
-
-.dropdown:hover .dropdown-menu {
   display: block;
-}
-
-.dropdown-menu li {
-  padding: 5px 10px;
-}
-
-.dropdown-menu a {
-  color: white;
+  padding: 11px 8px;
+  color: #fff;
+  font-size: 1rem;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.dropdown-menu a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: #ffa500;
+}
+
+.nav-links .book-btn {
+  margin-top: 8px;
+  border-radius: 5px;
+  background: #ffa500;
+  color: #fff;
+  font-weight: 800;
+  text-align: center;
+}
+
+.nav-links .book-btn:hover {
+  background: #e88900;
+  color: #fff;
 }
 
 .mobile-menu-icon {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 24px;
-  color: white;
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 5px;
+  background: transparent;
+  color: #fff;
+  font-size: 1.4rem;
   cursor: pointer;
 }
 
-@media screen and (max-width: 768px) {
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 60px;
-    right: 0;
-    background: rgb(15, 23, 43);
-    width: 100%;
-    text-align: center;
-  }
-
-  .nav-links.mobile {
-    display: flex;
-  }
-
-  .mobile-menu-icon {
-    display: block;
-  }
-}
-@media screen and (max-width: 480px) {
+@media (min-width: 900px) {
   .navbar {
-    padding: 10px 20px; /* Adjust padding for smaller screens */
+    min-height: 80px;
+    padding: 10px clamp(20px, 4vw, 56px);
+  }
+
+  .logo {
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
   }
 
   .nav-links {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 60px; /* Adjust top positioning as needed */
-    right: 0;
-    background: rgb(15, 23, 43);
-    width: 100%;
-    text-align: center;
-    z-index: 1; /* Ensure the dropdown is above other content */
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(4px, 1vw, 18px);
+    padding: 0;
   }
 
-  .nav-links.mobile {
-    display: flex;
+  .nav-links a {
+    padding: 10px 6px;
+    font-size: clamp(0.82rem, 1.1vw, 1rem);
+    white-space: nowrap;
+  }
+
+  .nav-links .book-btn {
+    margin: 0 0 0 8px;
+    padding: 11px 16px;
   }
 
   .mobile-menu-icon {
-    display: block;
+    display: none;
   }
-}
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: rgb(15, 23, 43);
-  padding: 15px 30px;
-  position: fixed; /* Fixes the navbar at the top */
-  top: 0; /* Sticks to the top */
-  left: 0;
-  width: 100%; /* Ensures full width */
-  z-index: 1000; /* Keeps it above other content */
 }

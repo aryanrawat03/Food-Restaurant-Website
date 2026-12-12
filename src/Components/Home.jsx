@@ -5,9 +5,8 @@ import About from "./About";
 import Menu from "./Menu";
 import Request from "./Request";
 import MasterChefs from "./Chef";
-
-
 import Chefs from "./Client";
+import { Link } from "react-router-dom";
 
 function Home() {
   return (
@@ -18,15 +17,14 @@ function Home() {
             Enjoy Our <br />
             Delicious Meal
           </h1>
-          <h2></h2>
           <p>
-          Welcome to Crave Corner  where flavors come alive!<br/>
-
-           Enjoy our freshly prepared meals, crafted with love and the 
-           finest<br/>  ingredients.
-           From sizzling appetizers to mouthwatering mains and indulgent desserts, <br/> every bite is a taste of perfection. Dine with us and savor an unforgettable culinary experience!
+            Welcome to Crave Corner where flavors come alive! Enjoy our freshly
+            prepared meals, crafted with love and the finest ingredients. From
+            sizzling appetizers to mouthwatering mains and indulgent desserts,
+            every bite is a taste of perfection. Dine with us and savor an
+            unforgettable culinary experience!
           </p>
-          <button className="book-table">BOOK A TABLE</button>
+          <Link to="/book" className="book-table">BOOK A TABLE</Link>
         </div>
         <div className="home-image">
           <img
